@@ -286,7 +286,9 @@ export function Resources() {
 }
 export function Article() {
   const loc = useLocation();
-  const a = articles.find((x) => loc.pathname === "/resources/" + x.slug);
+  const a = articles.find(
+    (x) => loc.pathname.replace(/\/+$/, "") === "/resources/" + x.slug,
+  );
   if (!a) return <NotFound />;
   return (
     <>

@@ -63,7 +63,8 @@ export const titles: Record<string, string> = {
   "/cookies": "Cookie Policy",
 };
 export function Meta() {
-  const { pathname, hash } = useLocation();
+  const { pathname: rawPathname, hash } = useLocation();
+  const pathname = rawPathname.replace(/\/+$/, "") || "/";
   useEffect(() => {
     window.scrollTo({ top: 0 });
     const a = articles.find((a) => pathname === "/resources/" + a.slug);

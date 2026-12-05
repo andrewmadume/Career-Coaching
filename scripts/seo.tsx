@@ -65,6 +65,18 @@ for (const route of [...routes, "/404"]) {
     )
     .replace("</head>", head + "</head>")
     .replace('<div id="root"></div>', '<div id="root">' + markup + "</div>");
+  const trailingMarkup = renderToString(
+    React.createElement(
+      StaticRouter,
+      {
+        basename: siteBase,
+        location: siteBase + route + (route.endsWith("/") ? "" : "/"),
+      },
+      React.createElement(App),
+    ),
+  );
+  if (route !== "/404" && trailingMarkup.includes("PAGE NOT FOUND"))
+    throw new Error("Trailing-slash route failed: " + route);
   const dir = route === "/" ? "dist" : "dist" + route;
   if (route === "/404") await writeFile("dist/404.html", html);
   else {
